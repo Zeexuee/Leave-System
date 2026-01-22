@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'whatsapp' => [
+        'fonnte_token' => env('WHATSAPP_FONNTE_TOKEN'),
+    ],
+
 ];

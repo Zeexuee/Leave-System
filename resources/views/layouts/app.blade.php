@@ -14,23 +14,30 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <body class="font-sans antialiased bg-gray-100 text-gray-900">
+        <div class="min-h-screen flex bg-gray-100">
+            <!-- Sidebar Navigation -->
             @include('layouts.navigation')
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white dark:bg-gray-800 shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+            <!-- Main Content Wrapper -->
+            <div class="flex-1 min-h-screen flex flex-col transition-all duration-300 md:ml-64">
+                
+                <!-- Page Heading (Optional) -->
+                @isset($header)
+                    <header class="bg-white shadow-sm border-b border-gray-200/80">
+                        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
+                            {{ $header }}
+                        </div>
+                    </header>
+                @endisset
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+                <!-- Main Content Area -->
+                <main class="flex-1 p-5 md:p-10">
+                    <div class="max-w-7xl w-full mx-auto">
+                        {{ $slot }}
+                    </div>
+                </main>
+            </div>
         </div>
     </body>
 </html>
